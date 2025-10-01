@@ -1,0 +1,103 @@
+# OrangeHRM Automation Framework
+
+This repository contains automated tests for the OrangeHRM application using Playwright with Python. The framework covers Time, Attendance, Timesheets, and Reports modules, implementing CRUD operations and validations.
+
+---
+
+## 1. How to Build and Execute the Solution
+
+### Prerequisites
+
+- Python 3.10+ installed
+- pip package manager
+- Playwright installed via Python
+
+### Setup
+
+1. Clone the repository:
+
+git clone <your-repo-url>
+cd OrangeHRM-Tests
+
+2. Create and activate a virtual environment:
+
+python3 -m venv venv
+source venv/bin/activate   # macOS/Linux
+venv\Scripts\activate      # Windows
+
+3. Install dependencies:
+
+pip install -r requirements.txt
+playwright install
+
+### Configuration
+
+Edit `utilities/config.py` to update:
+
+class Config:
+    BASE_URL = "https://opensource-demo.orangehrmlive.com/"
+    VALID_USERNAME = "Admin"
+    VALID_PASSWORD = "admin123"
+    INVALID_USERNAME = "WrongUser"
+    INVALID_PASSWORD = "WrongPass"
+
+Test data is stored in JSON format under `TESTDATA/`.
+
+### Running Tests
+
+- Run all tests:
+
+pytest -s
+
+- Run a specific test file:
+
+pytest tests/test_time_module.py -s
+
+- Generate an HTML report:
+
+pytest --html=report.html -s
+
+- Screenshots:
+
+Screenshots are automatically captured in `screenshots/` on test failure or success.
+
+### Quick Start Example
+
+To run all attendance CRUD tests and capture screenshots:
+
+pytest tests/test_time_module.py -s --html=attendance_report.html
+
+After execution:
+
+- Screenshots will be saved in the `screenshots/` folder.
+- HTML report will be generated as `attendance_report.html`.
+
+---
+
+## 2. Further Improvements & Trade-offs
+
+### Future Enhancements
+
+- Parameterize more modules: Currently, attendance, timesheets, and reports have limited test coverage; more CRUD operations could be added.
+- Cross-browser testing: Extend framework to run on multiple browsers (Chromium, Firefox, WebKit).
+- CI/CD integration: Integrate with GitHub Actions, Jenkins, or GitLab for automatic test execution on commits.
+- Advanced reporting: Include screenshots in the HTML report with timestamps, add video capture for each test session.
+- Data-driven testing: Read more complex test scenarios from Excel, CSV, or DB.
+- Better wait strategies: Replace time.sleep() with dynamic waits for toast messages, table rows, and form elements.
+- Retry and Flaky test handling: Implement automatic retry for intermittent failures.
+
+### Trade-offs
+
+- Sleep statements vs dynamic waits: Temporary use of time.sleep() to stabilize tests; ideally should be replaced by proper Playwright wait methods.
+- Hard-coded locators: Some XPath/CSS locators are tied to current UI structure; may require maintenance if the application changes.
+- Limited modularization: Reusable methods exist but could be further abstracted to a BasePage class for all modules.
+- Single environment: Currently tests only against the live OrangeHRM demo site; adding staging/test environment support would improve flexibility.
+
+---
+
+## 3. Notes
+
+- The framework uses the Page Object Model (POM) for modularity and maintainability.
+- Logging is implemented to trace actions and messages.
+- Screenshots are saved automatically for both success and failure.
+- JSON-driven test data enables scalable parameterization of multiple scenarios.

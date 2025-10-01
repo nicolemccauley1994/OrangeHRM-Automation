@@ -1,0 +1,42 @@
+{
+  "attendance": [
+    {
+      "action": "punch_in",
+      "description": "Starting work for the day",
+      "time": "09:00",
+      "expected_message": "Successfully Saved"
+    },
+    {
+      "action": "punch_out",
+      "description": "Ending work for the day",
+      "time": "17:00",
+      "expected_message": "Successfully Saved"
+    },
+    {
+    "action": "edit",
+    "description": "For edit crud operation",
+    "time": "09:00",
+    "expected_message": "Successfully Updated"
+   },
+    {
+    "action": "delete",
+    "description": "For delete crud operation",
+    "time": "09:00",
+    "expected_message": "Successfully Deleted"
+   }
+  ],
+  "timesheets": [
+    {
+      "employee": "John Smith",
+      "from_date": "2025-09-30",
+      "to_date": "2025-09-30",
+      "expected_message": "Successfully Saved"
+    },
+    {
+      "employee": "Jane Doe",
+      "from_date": "2025-12-31",
+      "to_date": "2025-01-01",
+      "expected_message": "From date cannot be after To date"
+    }
+  ]
+}
